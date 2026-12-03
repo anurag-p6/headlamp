@@ -737,8 +737,18 @@ func createHeadlampHandler(ctx context.Context, config *HeadlampConfig) http.Han
 	logger.Log(logger.LevelInfo, nil, nil, "*** Headlamp Server ***")
 	logger.Log(logger.LevelInfo, nil, nil, "  API Routers:")
 
+<<<<<<< Updated upstream
 	// load kubeConfig clusters
 	loadKubeConfigClusters(config, kubeConfigPath, skipFunc)
+=======
+	// load kubeConfig clusters — skip when path is empty (e.g. in-cluster mode)
+	if kubeConfigPath != "" {
+		err := kubeconfig.LoadAndStoreKubeConfigs(config.KubeConfigStore, kubeConfigPath, kubeconfig.KubeConfig, skipFunc)
+		if err != nil {
+			logger.Log(logger.LevelError, nil, err, "loading kubeconfig")
+		}
+	}
+>>>>>>> Stashed changes
 
 	// Prometheus metrics endpoint
 	// to enable this endpoint, run command run-backend-with-metrics
@@ -748,12 +758,27 @@ func createHeadlampHandler(ctx context.Context, config *HeadlampConfig) http.Han
 		logger.Log(logger.LevelInfo, nil, nil, "prometheus metrics endpoint: /metrics")
 	}
 
+<<<<<<< Updated upstream
 	// load dynamic clusters
 	kubeConfigPersistenceFile, err := defaultHeadlampKubeConfigFile(config.KubeConfigDir)
 	if err != nil {
 		logger.Log(logger.LevelError, nil, err, "getting default kubeconfig persistence file")
 	} else {
 		loadDynamicClusters(config, kubeConfigPersistenceFile, skipFunc)
+=======
+	// load dynamic clusters — skip in in-cluster mode, this is a desktop-only feature
+	if !config.UseInCluster {
+		kubeConfigPersistenceFile, err := defaultHeadlampKubeConfigFile()
+		if err != nil {
+			logger.Log(logger.LevelError, nil, err, "getting default kubeconfig persistence file")
+		} else {
+			err = kubeconfig.LoadAndStoreKubeConfigs(config.KubeConfigStore, kubeConfigPersistenceFile,
+				kubeconfig.DynamicCluster, skipFunc)
+			if err != nil {
+				logger.Log(logger.LevelError, nil, err, "loading dynamic kubeconfig")
+			}
+		}
+>>>>>>> Stashed changes
 	}
 
 	addPluginRoutes(config, r)

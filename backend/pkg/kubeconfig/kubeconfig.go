@@ -552,6 +552,10 @@ func LoadContextsFromMultipleFiles(kubeConfigs string, source int) ([]Context, [
 
 	kubeConfigPaths := splitKubeConfigPath(kubeConfigs)
 	for _, kubeConfigPath := range kubeConfigPaths {
+		if kubeConfigPath == "" {
+			continue
+		}
+
 		kubeConfigContexts, errs, err := LoadContextsFromFile(kubeConfigPath, source)
 		if err != nil {
 			return nil, nil, err
