@@ -738,9 +738,12 @@ func createHeadlampHandler(ctx context.Context, config *HeadlampConfig) http.Han
 	logger.Log(logger.LevelInfo, nil, nil, "  API Routers:")
 
 <<<<<<< Updated upstream
+<<<<<<< Updated upstream
 	// load kubeConfig clusters
 	loadKubeConfigClusters(config, kubeConfigPath, skipFunc)
 =======
+=======
+>>>>>>> Stashed changes
 	// load kubeConfig clusters — skip when path is empty (e.g. in-cluster mode)
 	if kubeConfigPath != "" {
 		err := kubeconfig.LoadAndStoreKubeConfigs(config.KubeConfigStore, kubeConfigPath, kubeconfig.KubeConfig, skipFunc)
@@ -759,6 +762,7 @@ func createHeadlampHandler(ctx context.Context, config *HeadlampConfig) http.Han
 	}
 
 <<<<<<< Updated upstream
+<<<<<<< Updated upstream
 	// load dynamic clusters
 	kubeConfigPersistenceFile, err := defaultHeadlampKubeConfigFile(config.KubeConfigDir)
 	if err != nil {
@@ -766,6 +770,8 @@ func createHeadlampHandler(ctx context.Context, config *HeadlampConfig) http.Han
 	} else {
 		loadDynamicClusters(config, kubeConfigPersistenceFile, skipFunc)
 =======
+=======
+>>>>>>> Stashed changes
 	// load dynamic clusters — skip in in-cluster mode, this is a desktop-only feature
 	if !config.UseInCluster {
 		kubeConfigPersistenceFile, err := defaultHeadlampKubeConfigFile()
@@ -778,6 +784,9 @@ func createHeadlampHandler(ctx context.Context, config *HeadlampConfig) http.Han
 				logger.Log(logger.LevelError, nil, err, "loading dynamic kubeconfig")
 			}
 		}
+<<<<<<< Updated upstream
+>>>>>>> Stashed changes
+=======
 >>>>>>> Stashed changes
 	}
 
